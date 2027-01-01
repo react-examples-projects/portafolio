@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import Atropos from "./Atropos";
 import Profile from "../resources/profile.jpg";
-import CV_ES from "../resources/cv_es.pdf";
-import CV_EN from "../resources/cv_en.pdf";
+import CV_ES from "../resources/libardo-rengifo-cv-es.pdf";
+import CV_EN from "../resources/libardo-rengifo-cv-en.pdf";
 import { PROFILE, SOCIAL } from "../resources/resume";
 
 export default function AboutMe() {
