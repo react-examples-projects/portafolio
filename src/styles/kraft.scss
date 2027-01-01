@@ -34,6 +34,19 @@ body {
   min-height: 100dvh;
 }
 
+/* ===== Fade inferior (gradiente fijo) ===== */
+body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6rem;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+  z-index: 40;
+}
+
 body {
   margin: 0;
   padding: 0;
@@ -111,6 +124,25 @@ textarea,
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 /* ===== Enlaces de texto (subrayado punteado) ===== */
@@ -390,11 +422,34 @@ textarea,
   align-items: center;
   justify-content: center;
   flex: none;
+  position: relative;
   color: var(--secondary);
   opacity: 0;
   transition:
     opacity 0.15s ease,
     color 0.15s ease;
+}
+
+.project__icon-link::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  right: 0;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.4rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
+  z-index: 20;
 }
 
 .project__card:hover .project__icon-link {
@@ -403,6 +458,12 @@ textarea,
 
 .project__icon-link:hover {
   color: var(--fg);
+}
+
+.project__card:hover .project__icon-link:hover::after,
+.project__card:hover .project__icon-link:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .project__title {
@@ -420,7 +481,13 @@ textarea,
 /* ===== Footer ===== */
 .footer {
   border-top: 1px solid var(--border);
-  padding-top: 1.5rem;
+  padding: 1.5rem 1rem 7rem;
+}
+
+.footer__inner {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
 }
 
 .footer__credit {

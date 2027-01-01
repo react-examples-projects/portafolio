@@ -1,6 +1,8 @@
 {
   "title": "Projects",
   "filter": "Filter projects by category",
+  "website": "Website",
+  "repository": "Repository",
   "alls": "All",
   "importants": "Importants",
   "casuals": "Casuals",

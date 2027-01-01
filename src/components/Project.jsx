@@ -12,7 +12,7 @@ export default function Project({
   index = 0,
   ...props
 }) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation(["projects"]);
   const isEs = i18n.language === "es";
   const displayTitle = isEs ? title : title_en || title;
   const text = isEs ? description : description_en || description;
@@ -32,8 +32,7 @@ export default function Project({
                 href={repoHref}
                 target="_blank"
                 rel="noreferrer noopener"
-                aria-label={`${displayTitle} — repositorio`}
-                title="Repositorio"
+                aria-label={`${displayTitle} — ${t("repository")}`}
               >
                 <h3 className="project__title">{displayTitle}</h3>
               </a>
@@ -47,8 +46,8 @@ export default function Project({
                 href={linkHref}
                 target="_blank"
                 rel="noreferrer noopener"
-                aria-label={`Sitio web de ${displayTitle}`}
-                title="Sitio web"
+                aria-label={t("website")}
+                data-tooltip={t("website")}
               >
                 <ArrowUpRight size={16} aria-hidden />
               </a>

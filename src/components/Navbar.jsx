@@ -22,7 +22,7 @@ export default function Navbar() {
   return (
     <header className="header">
       <div className="header__blur" aria-hidden />
-      <nav className="header__nav">
+      <div className="header__nav">
         <button
           className="header__action"
           type="button"
@@ -41,7 +41,7 @@ export default function Navbar() {
         >
           {i18n.language === "en" ? "ES" : "EN"}
         </button>
-      </nav>
+      </div>
     </header>
   );
 }

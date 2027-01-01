@@ -5,19 +5,23 @@ export default function Footer() {
 
   return (
     <footer className="footer">
-      <p className="footer__credit">
-        {t("made")}
-        <span className="footer__heart">♥</span>
-        {t("by")}
-        <a
-          className="text-link"
-          href="https://github.com/znareak"
-          target="_blank"
-          rel="noreferrer noopener"
-        >
-          @Libardo
-        </a>
-      </p>
+      <div className="footer__inner">
+        <p className="footer__credit">
+          {t("made")}
+          <span className="footer__heart" aria-hidden="true">
+            ♥
+          </span>
+          {t("by")}
+          <a
+            className="text-link"
+            href="https://github.com/znareak"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            @Libardo
+          </a>
+        </p>
+      </div>
     </footer>
   );
 }

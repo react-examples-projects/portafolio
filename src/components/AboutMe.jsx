@@ -13,7 +13,7 @@ export default function AboutMe() {
     <section className="hero">
       <div className="hero__avatar-wrap animate-in" style={{ "--index": 0 }}>
         <Atropos className="hero__avatar">
-          <img className="hero__avatar-img" src={Profile} alt={t("profile")} title={t("profile")} />
+          <img className="hero__avatar-img" src={Profile} alt={t("profile")} />
         </Atropos>
       </div>
 
