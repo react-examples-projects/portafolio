@@ -1,44 +1,62 @@
-import styles from "../styles/projects.module.scss";
-import { Link, Tag } from "@geist-ui/core";
+import { useTranslation } from "react-i18next";
+import { ArrowUpRight } from "lucide-react";
 
-export default function Project({ _id, technologies, title, description, github, link, ...props }) {
+export default function Project({
+  _id,
+  title,
+  title_en,
+  description,
+  description_en,
+  github,
+  link,
+  index = 0,
+  ...props
+}) {
+  const { i18n } = useTranslation();
+  const isEs = i18n.language === "es";
+  const displayTitle = isEs ? title : title_en || title;
+  const text = isEs ? description : description_en || description;
+
+  const githubHref = github && github.trim() !== "" ? github : null;
+  const linkHref = link && link.trim() !== "" ? link : null;
+  const repoHref = githubHref || linkHref;
+
   return (
-    <article className={styles.projectContainer} key={_id} {...props}>
-      <div className={styles.project}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <Link href={link} target="_blank" rel="noreferrer noopener">
-            <h3>{title}</h3>
-          </Link>
-          <div style={{ display: "flex", alignItems: "center", fontSize: "14px" }}>
-            {github && (
-              <Link href={github} target="_blank" rel="noreferrer noopener" color>
-                <small>Github</small>
-              </Link>
-            )}
-            {link && (
-              <Link
-                href={link}
+    <li className="project animate-in" style={{ "--index": 7 + index }} key={_id} {...props}>
+      <div className="project__card">
+        <div className="project__body">
+          <div className="project__title-row">
+            {repoHref ? (
+              <a
+                className="project__title-link"
+                href={repoHref}
                 target="_blank"
                 rel="noreferrer noopener"
-                style={{ marginLeft: github ? "1rem" : "0" }}
-                color
+                aria-label={`${displayTitle} — repositorio`}
+                title="Repositorio"
               >
-                <small>Demo</small>
-              </Link>
+                <h3 className="project__title">{displayTitle}</h3>
+              </a>
+            ) : (
+              <h3 className="project__title">{displayTitle}</h3>
+            )}
+
+            {linkHref && (
+              <a
+                className="project__icon-link"
+                href={linkHref}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={`Sitio web de ${displayTitle}`}
+                title="Sitio web"
+              >
+                <ArrowUpRight size={16} aria-hidden />
+              </a>
             )}
           </div>
-        </div>
-
-        <p className={styles.description}>{description}</p>
-
-        <div className={styles.technologies}>
-          {technologies.map((tech) => (
-            <Tag scale={0.6} key={tech}>
-              {tech}
-            </Tag>
-          ))}
+          <p className="project__description">{text}</p>
         </div>
       </div>
-    </article>
+    </li>
   );
 }

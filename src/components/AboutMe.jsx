@@ -1,79 +1,49 @@
-import { Image, Button, Link } from "@geist-ui/core";
-import { RiGithubLine, RiLinkedinFill, RiLink, RiFileList2Line } from "react-icons/ri";
 import { useTranslation } from "react-i18next";
 import Atropos from "./Atropos";
 import Profile from "../resources/profile.jpg";
 import CV_ES from "../resources/cv_es.pdf";
 import CV_EN from "../resources/cv_en.pdf";
-import styles from "../styles/aboutme.module.scss";
-
-const IMG_SIZE = 245;
+import { PROFILE, SOCIAL } from "../resources/resume";
 
 export default function AboutMe() {
   const { t, i18n } = useTranslation(["aboutme"]);
-  const cv_href = i18n.language === "es" ? CV_ES : CV_EN;
+  const cv = i18n.language === "es" ? CV_ES : CV_EN;
 
   return (
-    <section className={styles.aboutMe}>
-      <div className={styles.aboutContent}>
-        <div className={styles.aboutBio}>
-          <h2 className="title">Libardo Rengifo</h2>
-          <p>{t("bio")}</p>
-
-          <div className={styles.aboutSocial}>
-            <Link href={cv_href} target="_blank" rel="noreferrer noopener">
-              <button className={styles.default} >
-                {t("cv")}
-                <RiFileList2Line style={{marginLeft:6}}/>
-              </button>
-            </Link>
-            <Link href="https://github.com/znareak" target="_blank" rel="noreferrer noopener">
-              <Button
-                type="secondary"
-                ghost
-                iconRight={<RiGithubLine />}
-                className={styles.button}
-                auto
-              >
-                Github
-              </Button>
-            </Link>
-
-            <Link
-              href="https://www.linkedin.com/in/libardorengifo/"
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              <Button
-                type="secondary"
-                ghost
-                iconRight={<RiLinkedinFill />}
-                className={styles.button}
-                auto
-              >
-                Linkedin
-              </Button>
-            </Link>
-
-            <Link href="https://arc.dev/@libardo" target="_blank" rel="noreferrer noopener">
-              <Button type="secondary" ghost iconRight={<RiLink />} className={styles.button} auto>
-                Arc dev
-              </Button>
-            </Link>
-          </div>
-        </div>
-
-        <Atropos className={styles.atroposProfileImage}>
-          <Image
-            width={IMG_SIZE + "px"}
-            height={IMG_SIZE + "px"}
-            alt={t("profile")}
-            title={t("profile")}
-            className={styles.profileImage}
-            src={Profile}
-          />
+    <section className="hero">
+      <div className="hero__avatar-wrap animate-in" style={{ "--index": 0 }}>
+        <Atropos className="hero__avatar">
+          <img className="hero__avatar-img" src={Profile} alt={t("profile")} title={t("profile")} />
         </Atropos>
       </div>
+
+      <h1 className="hero__name animate-in" style={{ "--index": 1 }}>
+        {PROFILE.name}
+      </h1>
+      <p className="hero__text animate-in" style={{ "--index": 2 }}>
+        {t("role")}
+      </p>
+      <p className="hero__text animate-in" style={{ "--index": 3 }}>
+        {t("bio")}
+      </p>
+      <p className="hero__text animate-in" style={{ "--index": 4 }}>
+        {t("location")}
+      </p>
+
+      <ul className="hero__links animate-in" style={{ "--index": 5 }}>
+        {SOCIAL.map((social) => (
+          <li key={social.label}>
+            <a className="text-link" href={social.href} target="_blank" rel="noreferrer noopener">
+              {social.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a className="text-link" href={cv} target="_blank" rel="noreferrer noopener">
+            {t("cv")}
+          </a>
+        </li>
+      </ul>
     </section>
   );
 }

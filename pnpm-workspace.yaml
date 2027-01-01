@@ -1,0 +1,5 @@
+allowBuilds:
+  '@swc/core': false
+  '@vercel/speed-insights': false
+  esbuild: false
+  

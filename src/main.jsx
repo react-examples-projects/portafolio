@@ -6,7 +6,7 @@ import "./config/i18next";
 import "inter-ui/inter.css";
 import "./styles/normalize.min.scss";
 import "atropos/css";
-import "./styles/styles.scss";
+import "./styles/kraft.scss";
 import Index from ".";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
@@ -16,5 +16,5 @@ root.render(
     <ThemeProvider>
       <Index />
     </ThemeProvider>
-  </React.StrictMode>
+  </React.StrictMode>,
 );

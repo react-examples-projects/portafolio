@@ -1,5 +1,7 @@
 {
-  "bio" :"Desarrollador Full Stack especializado en el stack MERN (ReactJS, NodeJS, NextJS, ExpressJS, SASS). Enfocado en el aprendizaje continuo, el trabajo en equipo y la colaboración.",
-  "profile":"Mi foto de perfil",
-  "cv":"Curriculum"
+  "role": "Desarrollador Full Stack especializado en el stack MERN (React, Node.js, Next.js, Express y MongoDB).",
+  "bio": "Enfocado en el aprendizaje continuo, el trabajo en equipo y la colaboración. He construido aplicaciones de todo tipo: desde páginas de inicio y generadores de contraseñas hasta clones de productos reales y sistemas con autenticación y roles.",
+  "location": "Basado en Venezuela.",
+  "profile": "Mi foto de perfil",
+  "cv": "Curriculum"
 }

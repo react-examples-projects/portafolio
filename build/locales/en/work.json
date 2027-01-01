@@ -1,0 +1,14 @@
+{
+  "title": "Work Experience",
+  "items": [
+    {
+      "company": "Freelance",
+      "href": "https://github.com/znareak",
+      "location": "Remote",
+      "title": "Full Stack Developer",
+      "start": "2021",
+      "end": "Present",
+      "description": "Development of full-stack web applications with the MERN stack: REST APIs with Node.js and Express, interfaces with React and databases with MongoDB. Collaboration on open source projects and continuous deployment on Vercel."
+    }
+  ]
+}
