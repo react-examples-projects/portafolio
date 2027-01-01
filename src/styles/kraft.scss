@@ -4,6 +4,7 @@
    ===================================================== */
 
 :root {
+  color-scheme: light;
   --bg: #fdfdfc;
   --fg: #1b1b18;
   --secondary: #706f6c;
@@ -12,6 +13,7 @@
 }
 
 body.dark {
+  color-scheme: dark;
   --bg: #0a0a0a;
   --fg: #f2f2f0;
   --secondary: #9c9c96;
@@ -286,6 +288,44 @@ textarea,
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+
+.projects__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.projects__select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--border);
+  background-color: transparent;
+  color: var(--secondary);
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  padding: 0.4rem 1.75rem 0.4rem 0.7rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23808080' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.55rem center;
+  background-size: 0.85rem;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.projects__select:hover {
+  color: var(--fg);
+  border-color: var(--secondary);
+}
+
+.projects__select:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
 }
 
 .projects__list {
