@@ -1,33 +1,25 @@
-@import "./variables/vars";
-
 .loaderPage {
-  @include h-center();
+  display: flex;
+  align-items: center;
   justify-content: center;
+  position: fixed;
+  inset: 0;
   width: 100%;
   height: 100vh;
-  position: fixed;
   z-index: 9999;
   overflow: hidden;
-  background-color: $white-color;
+  background-color: var(--bg);
+  transition: background-color 0.3s ease;
 }
 
 .loader {
-  width: 40px;
-  height: 40px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  border: 3px solid $page-spinner-color;
-  border-top-color: transparent;
-  animation: rot1 1.2s linear infinite;
-}
-
-@include dark-mode() {
-  .loaderPage {
-    background-color: $dark-page-loader-background;
-  }
-
-  .loader {
-    border: 3px solid $dark-page-spinner-color;
-  }
+  border: 2px solid var(--border);
+  border-top-color: var(--secondary);
+  animation: rot1 0.7s linear infinite;
+  transition: border-color 0.3s ease;
 }
 
 @keyframes rot1 {
