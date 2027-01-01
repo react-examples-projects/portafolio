@@ -1,0 +1,12 @@
+{
+  "title": "Educación",
+  "items": [
+    {
+      "school": "Autodidacta",
+      "href": "https://github.com/znareak",
+      "degree": "Desarrollo Web Full Stack (JavaScript)",
+      "start": "2020",
+      "end": "Actualidad"
+    }
+  ]
+}

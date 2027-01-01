@@ -2,19 +2,25 @@ import Navbar from "./components/Navbar";
 import AboutMe from "./components/AboutMe";
 import Projects from "./components/Projects";
 import Footer from "./components/Footer";
-import gradient1 from "./resources/gradient-1.png";
+import useSmoothScroll from "./hooks/useSmoothScroll";
+import { useTranslation } from "react-i18next";
 
 function App() {
+  useSmoothScroll();
+  const { t } = useTranslation(["navbar"]);
+
   return (
-    <div className="wrapper fadeIn">
+    <>
+      <a className="skip-link" href="#main">
+        {t("skip")}
+      </a>
       <Navbar />
-      <main className="container">
-        <img src={gradient1} className="gradient1" alt="gradient figure 1" />
+      <main className="main" id="main" tabIndex={-1}>
         <AboutMe />
         <Projects />
-        <Footer />
       </main>
-    </div>
+      <Footer />
+    </>
   );
 }
 

@@ -11,7 +11,7 @@ i18next
   .use(ChainedBackend)
   .init({
     detection: {
-      order: ["localStorage", "sessionStorage", "cookie"],
+      order: ["localStorage", "sessionStorage", "cookie", "navigator"],
       lookupQuerystring: "lng",
     },
     backend: {
@@ -19,6 +19,7 @@ i18next
       backendOptions: [
         {
           expirationTime: 7 * 24 * 60 * 60 * 1000, // 7 days
+          defaultVersion: "kraft-v1",
         },
         {
           loadPath: "/locales/{{lng}}/{{ns}}.json",
