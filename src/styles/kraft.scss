@@ -71,6 +71,34 @@ button {
   color: var(--bg);
 }
 
+/* ===== Cursores (macOS) ===== */
+body {
+  cursor:
+    url("/cursors/default.png") 4 4,
+    auto;
+}
+
+a,
+button {
+  cursor:
+    url("/cursors/pointer.png") 9 9,
+    pointer;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  cursor:
+    url("/cursors/text.png") 16 16,
+    text;
+}
+
+:disabled {
+  cursor:
+    url("/cursors/notallowed.png") 4 4,
+    not-allowed;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
